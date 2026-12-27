@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- the middle of the beam is at 16,16 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5 C14 5 16 5.8 16 8 C16 5.8 18 5 20 5 M16 8 V24 M12 27 C14 27 16 26.2 16 24 C16 26.2 18 27 20 27" stroke="#fff" stroke-width="4.6"/>
+    <path d="M12 5 C14 5 16 5.8 16 8 C16 5.8 18 5 20 5 M16 8 V24 M12 27 C14 27 16 26.2 16 24 C16 26.2 18 27 20 27" stroke="#14161c" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoices · Ledgerly</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="mark">L</span>Ledgerly</a>
+    <span class="account">Northwind Studio</span>
+  </header>
+  <main class="page">
+    <div class="heading">
+      <div>
+        <h1>Invoices</h1>
+        <p id="summary" class="muted"></p>
+      </div>
+      <button type="button" id="new-invoice" class="primary">New invoice</button>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Number</th><th>Customer</th><th>Issued</th><th>Status</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody id="invoices"></tbody>
+      </table>
+    </div>
+    <div class="footer-actions">
+      <button type="button" id="export">Export CSV</button>
+      <p id="export-status" class="muted" role="status"></p>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "query": "Make a walkthrough video of our app's signup flow",
+    "should_trigger": true
+  },
+  {
+    "query": "Record a how-to clip showing how to create an invoice in the web app",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a feature clip for this pull request that shows the new filters",
+    "should_trigger": true
+  },
+  {
+    "query": "Film a demo video of the dashboard for the release notes",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a tutorial video for our users on exporting reports",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you make an explanatory video of how the settings page works?",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn these onboarding steps into a video with captions",
+    "should_trigger": true
+  },
+  {
+    "query": "We ship on Friday, make a release video covering the three new screens",
+    "should_trigger": true
+  },
+  {
+    "query": "Update the walkthrough video, the button was renamed",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a marketing promo video for our product launch with music",
+    "should_trigger": false
+  },
+  {
+    "query": "Record a terminal session showing how to use our CLI",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a walkthrough video of our iOS app",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a written how-to guide for creating an invoice",
+    "should_trigger": false
+  },
+  {
+    "query": "Take a screenshot of the dashboard",
+    "should_trigger": false
+  },
+  {
+    "query": "Write Playwright end-to-end tests for the signup flow",
+    "should_trigger": false
+  },
+  {
+    "query": "Generate an AI video of a person using a laptop",
+    "should_trigger": false
+  },
+  {
+    "query": "Trim and add subtitles to this MP4 I recorded",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a narrated video explaining how this repo's architecture works",
+    "should_trigger": false
+  }
+]

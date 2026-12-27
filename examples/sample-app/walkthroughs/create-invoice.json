@@ -1,0 +1,35 @@
+{
+  "title": "Create your first invoice",
+  "baseUrl": "http://localhost:4173",
+  "viewport": { "width": 1440, "height": 900 },
+  "sections": [
+    {
+      "title": "Create an invoice",
+      "steps": [
+        { "id": "open", "action": "goto", "url": "/",
+          "label": "See your invoices",
+          "comment": "All your invoices are listed here." },
+        { "id": "new", "action": "click", "target": "role=button[name='New invoice']",
+          "label": "Start a new invoice",
+          "comment": "Every invoice starts from this button." },
+        { "id": "customer", "action": "type", "target": "label=Customer", "value": "Acme Ltd",
+          "label": "Name the customer",
+          "comment": "Type who you are billing." },
+        { "id": "amount", "action": "type", "target": "label=Amount", "value": "1250",
+          "label": "Enter the amount",
+          "comment": "The currency can be changed next to it." },
+        { "id": "save", "action": "click", "target": "role=button[name='Save invoice']",
+          "label": "Save the invoice",
+          "comment": "Save it and the invoice goes to the top of your list." }
+      ]
+    },
+    {
+      "title": "Export your data",
+      "steps": [
+        { "id": "export", "action": "click", "target": "role=button[name='Export CSV']",
+          "label": "Export to CSV",
+          "comment": "Download every invoice as a spreadsheet file." }
+      ]
+    }
+  ]
+}
