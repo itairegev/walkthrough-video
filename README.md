@@ -5,6 +5,10 @@ assistant writes a JSON step file. The scripts check it against the running app,
 headless browser, and draw a cursor, zoom, highlights, numbered step labels and captions on top. No
 video-generation model, API key or account.
 
+![A 41-second walkthrough of a travel eSIM site, filmed and labelled by the skill](docs/media/demo.gif)
+
+The clip above was filmed from a real site: 5 steps, no manual editing.
+
 Output: a 1920x1080 MP4, a GIF, a contact sheet for review and, on request, one clip per section.
 Changing a label, caption or theme needs a re-render only, not a new filming.
 
