@@ -98,7 +98,7 @@ const NO_SESSION_HINT = 'Have the developer run login on this step file in their
  * The step file's saved session: { file, state }, or undefined when it declares none. It is read
  * here so that an error can name the file without quoting what is in it.
  */
-function savedSession(stepFile, optional) {
+export function savedSession(stepFile, optional) {
   if (!stepFile.auth) return undefined;
   const file = path.resolve(projectDir(stepFile), stepFile.auth.storageState);
   if (!existsSync(file)) {

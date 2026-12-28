@@ -119,7 +119,8 @@ A target is waited for up to 5 seconds (15 for `waitFor`). `click`, `select` and
 5 seconds to act. `type` has 5 seconds to click the field, then types at 60 ms a character, with a
 limit of 5 seconds plus 60 ms for each character of the value. `goto` has Playwright's default of 30
 seconds. A step on a page that stops answering altogether is given up with `STEP_TIMEOUT` once it has
-taken longer than all of its limits together allow.
+taken longer than all of its limits together allow. When the step's target cannot be found on such
+a page, the step fails with `TARGET_NOT_FOUND` instead.
 
 A process that a `setup` command leaves in the background is not waited for. Do not rely on it.
 

@@ -189,6 +189,42 @@ test('Ctrl-C during record prints the JSON line and removes the partial footage'
   assert.equal(existsSync(path.join(work, 'timeline.json')), false);
 });
 
+test('Ctrl-C during a setup command of rehearse prints the JSON line', { timeout: 60_000 }, async () => {
+  const { dir, file } = await project([open()], { setup: ['touch started && sleep 30'] });
+  const child = spawn(process.execPath, [cli, 'rehearse', file], { detached: true });
+  let stdout = '';
+  child.stdout.setEncoding('utf8').on('data', (chunk) => { stdout += chunk; });
+  child.stderr.resume();
+  const closed = new Promise((resolve) => { child.on('close', (code, signal) => resolve(code ?? signal)); });
+  const deadline = Date.now() + 30_000;
+  while (!existsSync(path.join(dir, 'started')) && Date.now() < deadline) await new Promise((done) => { setTimeout(done, 100); });
+  assert.ok(existsSync(path.join(dir, 'started')), 'setup did not start');
+  const sent = Date.now();
+  process.kill(child.pid, 'SIGINT');
+  assert.equal(await closed, 1);
+  assert.ok(Date.now() - sent < 10_000, 'the setup command was waited for');
+  const json = JSON.parse(stdout.trim().split('\n').at(-1));
+  assert.equal(json.error.code, 'USAGE', stdout);
+  assert.match(json.error.message, /SIGINT during the setup command/);
+});
+
+test('record with a missing session keeps the earlier filming', async () => {
+  const { file, work } = await project([open()]);
+  await passes(['rehearse', file]);
+  await passes(['record', file, '--stills']);
+  const timeline = path.join(work, 'timeline.json');
+  assert.ok(existsSync(timeline));
+  // the same steps, now behind a session that nobody saved, with a rehearsal that still counts
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  await writeFile(file, JSON.stringify({ ...data, ...AUTH }));
+  const { hash } = await loadStepFile(file);
+  await writeFile(path.join(work, 'rehearse.json'), JSON.stringify({ ok: true, hash }));
+  const { json } = await runCli(['record', file, '--stills']);
+  assert.equal(json.error?.code, 'USAGE', JSON.stringify(json));
+  assert.match(json.error.message, /No session file/);
+  assert.ok(existsSync(timeline), 'the earlier timeline was removed');
+});
+
 test('a failure that is not a bug is not called one', async () => {
   assert.doesNotMatch(new WalkthroughError('INTERNAL_ERROR', 'x').hint, /bug/);
   const dir = await tmpDir();

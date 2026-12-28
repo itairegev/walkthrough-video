@@ -139,7 +139,8 @@ async function rethrowForStep(page, step, error) {
 }
 
 /**
- * One shell command: { code, output }, code undefined when it was given up at timeoutMs. It is done
+ * One shell command: { code, output, stopped }, code undefined when it was given up at timeoutMs and
+ * stopped the signal that ended the run. It is done
  * when the shell exits: a process it left behind holds the pipes open and must not hold the run.
  */
 function runShell(command, cwd, timeoutMs) {
@@ -148,6 +149,7 @@ function runShell(command, cwd, timeoutMs) {
     const child = spawn(command, { cwd, shell: true, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     let late = false;
+    let stopped;
     const killGroup = () => {
       try {
         process.kill(-child.pid, 'SIGKILL');
@@ -159,8 +161,8 @@ function runShell(command, cwd, timeoutMs) {
     // out of the terminal's group, so Ctrl-C has to be passed on
     const handlers = SIGNALS.map((signal) => {
       const handler = () => {
+        stopped = signal;
         killGroup();
-        if (process.listenerCount(signal) === 0) process.kill(process.pid, signal);
       };
       process.once(signal, handler);
       return [signal, handler];
@@ -180,7 +182,7 @@ function runShell(command, cwd, timeoutMs) {
       await Promise.race([closed, sleep(SETUP_DRAIN_MS)]);
       child.stdout.destroy();
       child.stderr.destroy();
-      resolve({ code: late ? undefined : code ?? signal, output });
+      resolve({ code: late ? undefined : code ?? signal, output, stopped });
     });
   });
 }
@@ -188,7 +190,10 @@ function runShell(command, cwd, timeoutMs) {
 /** Runs the step file's setup commands, one shell command at a time, in cwd. */
 export async function runSetup(stepFile, cwd, { timeoutMs = SETUP_TIMEOUT_MS } = {}) {
   for (const command of stepFile.setup) {
-    const { code, output } = await runShell(command, cwd, timeoutMs);
+    const { code, output, stopped } = await runShell(command, cwd, timeoutMs);
+    if (stopped) {
+      fail('USAGE', `Stopped by ${stopped} during the setup command: ${command}`, { hint: 'Run the command again.' });
+    }
     if (code === 0) continue;
     const how = code === undefined ? `did not finish within ${timeoutMs / 1000} s` : `failed (${code})`;
     const tail = output.trimEnd().split('\n').slice(-20).join('\n');

@@ -63,7 +63,7 @@ Unknown command or flag, or a missing or bad argument. The message says what is 
 do. `rehearse` and `record` also report this when the file that `auth.storageState` names does not
 exist or is not a saved session: run `login`. `login` reports it when it has no terminal, when the
 step file has no `auth.storageState`, or when sign-in is cancelled. `record` reports it when it is
-stopped with Ctrl-C.
+stopped with Ctrl-C, and `rehearse` when it is stopped with Ctrl-C during a `setup` command.
 
 ### INTERNAL_ERROR
 

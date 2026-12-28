@@ -2,7 +2,7 @@ import { mkdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { runSetup, runStep } from '../lib/actions.mjs';
-import { checkReachable, hideTracker, launch } from '../lib/browser.mjs';
+import { checkReachable, hideTracker, launch, savedSession } from '../lib/browser.mjs';
 import { FrameRecorder } from '../lib/capture.mjs';
 import { planMove } from '../lib/cursor-path.mjs';
 import { fail } from '../lib/errors.mjs';
@@ -113,6 +113,8 @@ export default async function record([file], { stills } = {}) {
   const stepFile = await loadStepFile(file);
   const dir = workDir(stepFile);
   await requireRehearsal(stepFile, dir);
+  // a missing session is found before the earlier filming is removed
+  savedSession(stepFile);
   await ignoreFolder(walkthroughDir(stepFile));
 
   const interrupt = catchSignals();
